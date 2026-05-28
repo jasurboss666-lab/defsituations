@@ -1,0 +1,211 @@
+#20 time situations
+#1.early/late/om_time
+def arrive_time(employees):
+  for name,time in employees:
+    hour,minute=map(int,time.split(":"))
+    if hour<9:
+      print(name,"is early")
+    elif hour==9 and minute==0:
+      print(name,"is on time")
+    else:
+      print(name,"is late")
+people=[("alex","8:54"),("andrea","14:34"),("bob","9:00"),
+("nina","9:03"),("tomas","10:09")]
+print("1.")
+arrive_time(people)
+#2.later than 9:00
+def late_worker(employees):
+  for name,time in employees:
+    hour,minute=map(int,time.split(":"))
+    if hour>9 or (hour==9 and minute>0):
+      print(name,"~","Late")
+employees=[("alex","8:54"),("andrea","14:34"),("bob","9:00"),
+("nina","9:03"),("tomas","10:09")]
+print("2.")
+late_worker(employees)
+#3.three worker's time comparison
+def fastest(t1,t2,t3):
+  if t1<t2 and t1<t3:
+    print("the fastest is:",t1)
+  elif t2<t1 and t2<t3:
+    print("the fastest is:",t2)
+  else:
+    print("the fastest is:",t3)
+print("3.")
+fastest("9:32","8:45","8:54")
+#4.bonus if worker came early
+def bonus_time(employees):
+  for name,time in employees:
+    hour,minute=map(int,time.split(":"))
+    if hour<8 or (hour==8 and minute==0):
+      print(name,"recived Bonus")
+workers=[("timmy","8:11"),("talor","7:49"),
+("amy","8:00"),("alex","9:12")]
+print("4.")
+bonus_time(workers) 
+#5.work time
+def work_status(workers):
+  for name,time in workers:
+    hour,minute=map(int,time.split(":"))
+    total_minutes=hour*60+minute
+    if (8*60)<=total_minutes<=(17*60):
+      print(name,"-","is at work")
+    else:
+      print(name,"-","not at work")
+employees=[("ali","18:00"), ("muhammed","9:34"),
+("leyli","4:34"),("murad","14:44"),("zeyneb","9:39")]
+print("5.")
+work_status(employees) 
+#6.3 days entry time
+def check_problem(history):
+    late_count = 0
+    for t in history:
+        h, m = map(int, t.split(":"))
+        if h > 9 or (h == 9 and m > 0):
+            late_count += 1
+    if late_count == 3:
+        print("Problem")
+print("6.")
+check_problem(["09:10", "09:30", "09:05"])
+#7.two workers entry time
+def compare(w1,w2):
+    if w1 < w2:
+        print("first comer: Worker 1")
+    else:
+        print("first comer: Worker 2")
+print("7.")
+compare("9:13","9:04")
+#8.more than 9:00 count of times
+def count(time_lst):
+  count=0
+  for t in time_lst:
+    hour,minute=map(int,t.split(":"))
+    if hour>9 or (hour==9 and minute>0):
+      count+=1
+  print("late count:",count)
+print("8.")
+count(["8:55","9:33","10:04","9:00","7:56"])
+#9.
+def count_early_days(days_list):
+    early_count = 0
+    for day in days_list:
+        h, m = map(int, day.split(":"))
+        if h < 9:
+            early_count += 1
+    print("early coming count:", early_count)
+print("9.")
+count_early_days(["08:40", "09:00", "08:55","8:45","9:44"])
+#10.ok vs check
+def time_check(workers):
+  for name,time in workers:
+    h,m=map(int,time.split(":"))
+    if h==9 and m==0:
+      print(name,"-","OK")
+    else:
+      print(name,"-","CHECk")
+workers=[("ali","9:44"),("mustafa","9:00"),("ahmed","8:00")]
+print("10.")
+time_check(workers) 
+#11.late or on_time
+def check_worker_entry(worker_times):
+  for t in worker_times:
+    hour,minute=map(int,t.split(":"))
+    if hour>9 or (hour==9 and minute>0):
+      print(f"{t}--Late")
+    else:
+      print(f"{t}--On time")
+print("11.")
+check_worker_entry(["8:50","9:43","9:32","10:34","8:00"])
+#12.simple late entry time
+def find_latest(time_list):
+  latest=time_list[0]
+  for t in time_list:
+    if t>latest:
+      latest=t
+  print("the latest time:",latest)
+print("12.")
+find_latest(["8:34","9:45","9:32","8:59"])
+#13.simple early entry time
+def find_earliest(time_list):
+  earliest=time_list[0]
+  for t in time_list:
+    if t<earliest:
+      earliest=t
+  print("the earliest time:",earliest)
+print("13.")
+find_earliest(["8:34","9:45","9:32","8:59"])
+#14.consequetive late "warning"
+def conseq_warning(lst):
+  consecutive=0
+  for x in lst:
+    hour,minute=map(int,x.split(":"))
+    if hour>9 or (hour==9 and minute>0):
+      consecutive+=1
+    else:
+      consecutive=0
+  if consecutive>=3:
+    print("Warning")
+  else:
+    print("no warning")
+print("14.")
+conseq_warning(["9:05", "7:46","9:12","9:32"])
+#15.earliest time in the given list
+def count_early(time_list):
+  early_count=0
+  for x in time_list:
+    hour,minute=map(int,x.split(":"))
+    if hour<9:
+      early_count+=1
+  print("count of early times:",early_count)
+print("15.")
+count_early(["8:50","9:10","8:30"])
+#16.count of times before 9:00
+def before_nine(lst):
+  count=0
+  for x in lst:
+    hour,minute=map(int,x.split(":"))
+    if hour<9:
+      count+=1
+  print("count of times before nine:",count)
+print("16.")
+before_nine(["8:59","9:43","8:34","7:56","9:00"])
+#17.worker_a vs worker_b
+def winner(worker_a,worker_b):
+  if worker_a<worker_b:
+    print("winner is worker A")
+  else:
+    print("winner is worker B")
+winner("8:44","8:54")
+#18.list of times after 9:00
+def late_times(all_times):
+  after_nine=[]
+  for x in all_times:
+    hour,minute=map(int,x.split(":"))
+    if hour>9 or (hour==9 and minute>0):
+      after_nine.append(x)
+  print("count of late comers:",after_nine)
+print("18.")
+late_times(["8:59","12:00","9:34","9:00","10:34"])
+#19.count of late times
+def count_lates(week_list):
+    late_count = 0
+    for day in week_list:
+        h, m = map(int, day.split(":"))
+        if h > 9 or (h == 9 and m > 0):
+            late_count += 1
+    print("total late count:", late_count)
+print("19.")
+count_lates(["09:05", "10:50", "09:00", "09:10", "08:45"])
+#20.early/late/normal
+def check_time(time):
+    h, m = map(int,time.split(":"))
+    if h < 9:
+        print("early")
+    elif h == 9 and m == 0:
+        print("normal")
+    else:
+        print("late")
+print("20.")
+check_time("08:45")
+check_time("09:00")
+check_time("09:15") 
